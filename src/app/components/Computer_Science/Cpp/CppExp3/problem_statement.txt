@@ -1,0 +1,10 @@
+Write a C++ program to check whether a given integer is a palindrome.
+
+Requirements:
+- Accept a positive integer as input.
+- Print "Palindrome" if the number is a palindrome, else print "Not Palindrome".
+- A palindrome number is the same when read forward and backward (e.g., 121, 1331).
+
+
+Sample Input :
+1551

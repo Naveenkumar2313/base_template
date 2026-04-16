@@ -1,0 +1,8 @@
+You want to write a program that functions as a simple calculator. 
+This program should take an arithmetic operator and two numbers as input from the user. 
+It should then perform the specified calculation and display the result.
+
+Sample Input 
++
+6
+5

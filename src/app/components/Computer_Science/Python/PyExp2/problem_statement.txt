@@ -1,0 +1,2 @@
+#4.a) Write a Python program to Demonstrate how to Draw a Bar Plot using Matplotlib.
+(No Input Required)

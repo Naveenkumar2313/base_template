@@ -1,0 +1,6 @@
+Write a program that generates and displays the Fibonacci sequence. 
+The program should ask the user for a single integer, which represents the number of terms to be generated.
+
+Sample Input :
+
+3

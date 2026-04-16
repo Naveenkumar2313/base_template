@@ -1,0 +1,137 @@
+body {
+    font-family: Arial, sans-serif;
+    text-align: center;
+    margin: 0;
+    background-color: #f5f5f5;
+    padding-top: 20px;
+  }
+  
+  .sim-container {
+    position: relative;
+    width: 600px; /* Adjusted for better layout */
+    height: 650px; /* Ensure container has height for canvas */
+    margin: auto;
+  }
+  
+  #wiresCanvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+  }
+  
+  .component {
+    position: absolute;
+    z-index: 1; /* Components on top of wires */
+  }
+  
+  #arduino1 {
+    height: 300px;
+    width: 450px;
+    top: 300px;
+    left: 100px;
+  }
+   
+  #led1 {
+    top: 50px;
+    left: 350px;
+    width: 40px;
+    transition: filter 0.2s ease-in-out;
+  }
+  
+  .glowing {
+    filter: drop-shadow(0 0 12px red) brightness(1.5);
+  }
+  
+  #resistor1 {
+    top: 210px;
+    left: 404px;
+    width: 120px;
+    transform: rotate(90deg);
+  }
+  
+  .pin {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    background: red;
+    border-radius: 50%;
+    cursor: pointer;
+    z-index: 2; /* Pins on top of everything */
+  }
+  
+  #led-btn {
+    top: 200px;
+    left: 268px;
+    width: 65px;
+    text-align: center;
+    height: 40px;
+    background-color: #000000;
+    color: white;
+    border-radius: 5px;
+    cursor: pointer;
+  }
+  
+  .controls {
+    margin-top: 20px;
+  }
+  
+  .controls button {
+    padding: 10px 20px;
+    font-size: 16px;
+    cursor: pointer;
+    margin: 0 5px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    background-color: #f0f0f0;
+  }
+  
+  .controls button:hover {
+    background-color: #e0e0e0;
+  }
+  
+  .controls button.enabled {
+    background-color: #28a745;
+    color: white;
+    cursor: pointer;
+  }
+  .controls button.enabled:hover {
+    background-color: #218838;
+  }
+  
+  .controls button:disabled {
+    background-color: #6c757d;
+    color: white;
+    cursor: not-allowed;
+    opacity: 0.7;
+  }
+
+  .controls button.stop-btn {
+    background-color: #dc3545; /* A standard red color */
+    color: white;
+  }
+  .controls button.stop-btn:hover {
+    background-color: #c82333;
+  }
+  
+  .toast {
+    visibility: hidden;
+    min-width: 250px;
+    background-color: #333;
+    color: #fff;
+    text-align: center;
+    border-radius: 8px;
+    padding: 16px;
+    position: fixed;
+    z-index: 10;
+    right: 30px;
+    bottom: 30px;
+    opacity: 0;
+    transition: visibility 0s, opacity 0.5s ease-in-out;
+  }
+  
+  .toast.show {
+    visibility: visible;
+    opacity: 1;
+  }

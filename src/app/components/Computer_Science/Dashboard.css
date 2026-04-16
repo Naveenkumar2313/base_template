@@ -1,0 +1,343 @@
+.dashboard-container {
+  display: flex;
+  height: 100vh;
+  width: 100vw;
+  background: #161a23;
+  color: #ecf0f1;
+}
+
+.dashboard-section {
+  display: flex;
+  flex-direction: column;
+  border-right: 2px solid #252a34;
+  padding: 1rem;
+}
+
+.dashboard-left {
+  flex: 0 0 25%;
+  background: linear-gradient(135deg, #35394a 40%, #232741 100%);
+  max-width: 350px;
+}
+
+.problem-statement-text {
+  margin-top: 1rem;
+  font-size: 0.95rem;
+  line-height: 1.4;
+  overflow-y: auto;
+  max-height: calc(100vh - 120px);
+  padding-right: 8px;
+}
+
+/* Custom scrollbar for problem statement */
+.problem-statement-text::-webkit-scrollbar {
+  width: 6px;
+}
+
+.problem-statement-text::-webkit-scrollbar-track {
+  background: #232741;
+  border-radius: 3px;
+}
+
+.problem-statement-text::-webkit-scrollbar-thumb {
+  background: #00d084;
+  border-radius: 3px;
+}
+
+.dashboard-middle {
+  flex: 1 1 37.5%;
+  background: #20263a;
+  padding-right: 0;
+  padding-left: 0;
+  position: relative;
+  min-width: 0;
+}
+
+.editor-header {
+  display: flex;
+  align-items: center;
+  padding: 0.5rem 1rem;
+  background: #292d3e;
+  border-bottom: 1px solid #252a34;
+  font-size: 0.95rem;
+}
+
+.editor-header select {
+  margin-left: auto;
+  padding: 0.4rem;
+  border-radius: 6px;
+  background: #35394a;
+  color: #fff;
+  border: none;
+  font-size: 0.9rem;
+}
+
+.dashboard-right {
+  flex: 1 1 37.5%;
+  background: linear-gradient(135deg, #232741 0%, #35394a 60%);
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  min-width: 300px;
+}
+
+.input-section {
+  margin-bottom: 1rem;
+}
+
+.input-section label {
+  font-weight: bold;
+  color: #00d084;
+  display: block;
+  margin-bottom: 0.5rem;
+  font-size: 0.95rem;
+}
+
+.input-box {
+  width: 65%;
+  height: 80px;
+  background: #20263a;
+  color: #fff;
+  border: 1px solid #35394a;
+  border-radius: 3px;
+  padding: 0.5rem;
+  font-family: 'Consolas', 'Courier New', monospace;
+  font-size: 0.9rem;
+  resize: none;
+  box-sizing: border-box;
+}
+
+.args-input-box {
+  width: 65%;
+  height: 35px;
+  background: #20263a;
+  color: #fff;
+  border: 1px solid #35394a;
+  border-radius: 6px;
+  padding: 0.5rem;
+  font-family: 'Consolas', 'Courier New', monospace;
+  font-size: 0.9rem;
+  box-sizing: border-box;
+}
+
+.run-btn {
+  width: 65%;
+  background: #00d084;
+  color: #fff;
+  padding: 0.7rem 1rem;
+  border: none;
+  border-radius: 5px;
+  font-weight: bold;
+  font-size: 1rem;
+  cursor: pointer;
+  margin-bottom: 1rem;
+  box-shadow: 0 4px 16px rgba(0, 208, 132, 0.11);
+  transition: background-color 0.2s;
+}
+
+.run-btn:hover {
+  background: #00b26f;
+}
+
+.run-btn:disabled {
+  background: #555;
+  cursor: not-allowed;
+}
+
+.output-section {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  width: 65%;
+}
+
+.output-section label {
+  font-weight: bold;
+  color: #00d084;
+  margin-bottom: 0.5rem;
+  font-size: 0.95rem;
+}
+
+.terminal-box {
+  flex: 3;
+  background: #232741;
+  border-radius: 12px;
+  overflow: hidden;
+  font-size: 0.85rem;
+  width: 65%;
+  /* Removed the fixed height to allow it to grow */
+  min-height: unset;
+  border: 2px solid #35394a;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Fix xterm container to display content at top */
+#xterm-container {
+  height: 500%;
+  width: 200%;
+  overflow: auto;
+}
+
+#xterm-container .xterm {
+  height: 100% !important;
+}
+
+#xterm-container .xterm-viewport {
+  background-color: transparent !important;
+}
+
+#xterm-container .xterm-screen {
+  padding: 8px !important;
+}
+
+/* Plot image styling */
+.plot-image {
+  margin: 10px 0 !important;
+  text-align: center !important;
+  background: #1a1a1a !important;
+  padding: 10px !important;
+  border-radius: 8px !important;
+  border: 1px solid #00d084 !important;
+  position: relative !important;
+  z-index: 10 !important;
+}
+
+.plot-image img {
+  max-width: 100% !important;
+  max-height: 300px !important;
+  border-radius: 4px !important;
+  display: block !important;
+  margin: 0 auto !important;
+}
+
+/* Custom scrollbar for terminal */
+#xterm-container::-webkit-scrollbar {
+  width: 8px;
+}
+
+#xterm-container::-webkit-scrollbar-track {
+  background: #232741;
+  border-radius: 4px;
+}
+
+#xterm-container::-webkit-scrollbar-thumb {
+  background: #00d084;
+  border-radius: 4px;
+}
+
+#xterm-container::-webkit-scrollbar-thumb:hover {
+  background: #00b26f;
+}
+
+/* Ensure terminal content starts at top */
+.xterm-rows {
+  position: relative !important;
+  top: 0 !important;
+}
+
+.xterm-helper-textarea {
+  position: absolute !important;
+  opacity: 0 !important;
+  left: -9999em !important;
+  top: 0 !important;
+  width: 0 !important;
+  height: 0 !important;
+}
+
+/* Responsive adjustments */
+@media (max-width: 1200px) {
+  .dashboard-left {
+    flex: 0 0 22%;
+    max-width: 300px;
+  }
+  
+  .dashboard-middle {
+    flex: 1 1 39%;
+  }
+  
+  .dashboard-right {
+    flex: 1 1 39%;
+  }
+  
+  .problem-statement-text {
+    font-size: 0.9rem;
+  }
+}
+
+@media (max-width: 1024px) {
+  .dashboard-left {
+    flex: 0 0 20%;
+    max-width: 250px;
+  }
+  
+  .dashboard-middle {
+    flex: 1 1 40%;
+  }
+  
+  .dashboard-right {
+    flex: 1 1 40%;
+  }
+  
+  .dashboard-section {
+    padding: 0.75rem;
+  }
+  
+  .problem-statement-text {
+    font-size: 0.85rem;
+  }
+  
+  .input-box {
+    height: 70px;
+  }
+}
+
+/* Loading animation */
+.loading-spinner {
+  display: inline-block;
+  width: 20px;
+  height: 20px;
+  border: 3px solid #35394a;
+  border-radius: 50%;
+  border-top-color: #00d084;
+  animation: spin 1s ease-in-out infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* Status indicators */
+.status-indicator {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  margin-right: 8px;
+}
+
+.status-ready {
+  background-color: #00d084;
+  animation: pulse 2s infinite;
+}
+
+.status-executing {
+  background-color: #ff6b6b;
+  animation: blink 0.5s infinite alternate;
+}
+
+.status-error {
+  background-color: #ff4757;
+}
+
+@keyframes pulse {
+  0% { opacity: 1; }
+  50% { opacity: 0.5; }
+  100% { opacity: 1; }
+}
+
+@keyframes blink {
+  0% { opacity: 1; }
+  100% { opacity: 0.3; }
+}

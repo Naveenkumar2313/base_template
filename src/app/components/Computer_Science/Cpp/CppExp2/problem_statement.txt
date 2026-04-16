@@ -1,0 +1,8 @@
+Create a program that determines the type of a single character entered by the user. 
+The program should prompt the user to input a character and then classify it as a vowel, a digit
+ or another type (consonant or symbol). 
+The program should be case-insensitive for vowels (i.e., 'a' and 'A' should both be treated as vowels).
+Sample Input :
+a
+5
+d

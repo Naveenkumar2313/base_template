@@ -1,0 +1,6 @@
+1.a Write a python program to find the best of two test average marks out of three tests marks accepted from the user.
+
+Sample Input :
+55
+45
+60

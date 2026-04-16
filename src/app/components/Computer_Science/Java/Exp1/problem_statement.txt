@@ -1,0 +1,3 @@
+You need to create a Java program that determines a student's grade based on a single character input. The program should prompt the user to enter a grade (A, B, C, D, or F) and then display a corresponding message about their performance. If the user enters a grade that is not one of the specified options, the program should display an "Invalid grade" message.
+Sample Input :
+A
